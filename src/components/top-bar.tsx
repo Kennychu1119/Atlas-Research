@@ -1,4 +1,5 @@
-import { ArrowUpRight, Compass, LoaderCircle, RotateCcw, Search } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, LoaderCircle, RotateCcw, Search } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -21,7 +22,7 @@ export function TopBar({ question, isLoading, isResearchActive, onQuestionChange
     <header className="atlas-topbar flex min-h-16 flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-6">
       <Link aria-label={t("backToGuide")} className="flex items-center gap-3" href="/">
         <div className="atlas-logo grid size-9 place-items-center rounded-xl text-[#d9f7ff]">
-          <Compass size={19} strokeWidth={2.4} />
+          <Image alt="" aria-hidden="true" height={36} priority src="/atlas-mark.png" width={36} />
         </div>
         <div>
           <p className="font-serif text-lg leading-none tracking-tight text-white">Atlas Research</p>

@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Braces, Compass, GitBranch, MoveUpRight, Network, PencilLine, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Braces, GitBranch, MoveUpRight, Network, PencilLine, Search, Sparkles } from "lucide-react";
 import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale, type Locale } from "@/i18n/locale-provider";
 
@@ -31,7 +32,7 @@ const copy = {
 } satisfies Record<Locale, Record<string, unknown>>;
 
 function AtlasMark() {
-  return <span aria-hidden="true" className="guide-mark"><span className="guide-mark__orbit" /><Compass size={18} strokeWidth={2.2} /></span>;
+  return <span aria-hidden="true" className="guide-mark"><Image alt="" height={39} priority src="/atlas-mark.png" width={39} /></span>;
 }
 
 function MiniGraph({ labels, tone }: { labels: string[]; tone: string }) {

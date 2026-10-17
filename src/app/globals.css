@@ -161,6 +161,8 @@ button:focus-visible,
   box-shadow: inset 0 1px 0 rgba(239, 255, 255, 0.27), 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
+.atlas-logo img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
 .atlas-hero {
   position: relative;
   z-index: 1;
