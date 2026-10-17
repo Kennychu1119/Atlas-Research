@@ -26,7 +26,9 @@ export function dismissDiscoverySuggestion(result: DiscoveryResult, suggestionId
 }
 
 export const DiscoveryRequestSchema = z.object({
-  question: z.string().trim().min(8).max(500),
+  // Keep discovery consistent with research: short questions are valid,
+  // including concise Chinese input, while still requiring meaningful text.
+  question: z.string().trim().min(2, "Ask a research question with at least 2 letters or numbers.").max(500, "Keep questions under 500 characters.").regex(/[\p{L}\p{N}]/u, "Enter a meaningful research question."),
   graph: z.object({
     title: z.string().trim().min(1).max(180),
     summary: z.string().trim().max(800),

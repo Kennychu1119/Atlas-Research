@@ -55,6 +55,11 @@ test("focused discovery rejects a pair that already has an edge", () => {
   assert.equal(DiscoveryRequestSchema.safeParse({ ...request, focus: { sourceNodeId: "skills", targetNodeId: "governance" } }).success, true);
 });
 
+test("discovery accepts concise Chinese questions", () => {
+  assert.equal(DiscoveryRequestSchema.safeParse({ ...request, question: "1加1等于几" }).success, true);
+  assert.equal(DiscoveryRequestSchema.safeParse({ ...request, question: "?" }).success, false);
+});
+
 test("candidate parsing keeps valid pairs despite harmless model formatting drift", () => {
   const longAngle = "A detailed research angle. ".repeat(30);
   const content = `\`\`\`json\n${JSON.stringify({
