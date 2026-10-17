@@ -129,3 +129,5 @@ Passing these tests does not establish live provider connectivity.
 
 The saved backup-before-liquid-glass-20261016 folder is a prior design snapshot.
 It is preserved and excluded from compilation, linting and Git.
+
+This Readme file contains ai generations because the writer still don't know how to write about it haha
