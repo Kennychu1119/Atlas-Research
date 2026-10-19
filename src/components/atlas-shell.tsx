@@ -6,6 +6,7 @@ import type { Edge } from "@xyflow/react";
 import { atlasTopics, getTopic } from "@/data/topics";
 import { DetailPanel } from "@/components/detail-panel";
 import { DiscoveryPanel } from "@/components/discovery-panel";
+import { FeedbackDialog } from "@/components/feedback-dialog";
 import { researchGraphToTopic } from "@/lib/graph-adapter";
 import { cloneSnapshot, createDiscoveryEdge, duplicateNode, hasConnectionBetween, removeNode, snapshotsEqual, updateNodeContent, type EditableNodeFields, type GraphSnapshot } from "@/lib/graph-editing";
 import { mergeExpansionIntoTopic, mergeResearchExpansion, topicToResearchGraph } from "@/lib/graph-expansion";
@@ -57,6 +58,7 @@ export function AtlasShell() {
   const [selectedSuggestionId, setSelectedSuggestionId] = useState<string | null>(null);
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [discoveryError, setDiscoveryError] = useState<string | null>(null);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   useEffect(() => () => {
     activeRequest.current?.abort();
     activeExpansion.current?.abort();
@@ -465,6 +467,7 @@ export function AtlasShell() {
         isLoading={isLoading}
         isResearchActive={Boolean(researchGraph)}
         onQuestionChange={setQuestion}
+        onFeedback={() => setFeedbackOpen(true)}
         onReturnToTopics={returnToTopics}
         onSubmit={researchQuestion}
         question={question}
@@ -545,6 +548,7 @@ export function AtlasShell() {
           topic={topic}
         />}
       </div>
+      <FeedbackDialog isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </main>
   );
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Atlas Research feedback form</title>
+    <style>
+      .netlify-form-blueprint { position: absolute; overflow: hidden; clip: rect(0 0 0 0); width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; }
+    </style>
+  </head>
+  <body>
+    <form class="netlify-form-blueprint" data-netlify="true" data-netlify-honeypot="bot-field" method="POST" name="atlas-feedback">
+      <input name="form-name" type="hidden" value="atlas-feedback" />
+      <label>Leave this field empty <input name="bot-field" type="text" /></label>
+      <label>Feedback type
+        <select name="feedback-type">
+          <option value="suggestion">Suggestion</option>
+          <option value="bug-report">Bug report</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Message <textarea maxlength="2000" minlength="10" name="message" required></textarea></label>
+      <label>Email <input maxlength="254" name="email" type="email" /></label>
+      <label>Page <input maxlength="500" name="page" type="text" /></label>
+    </form>
+  </body>
+</html>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpenCheck, Braces, GitBranch, MoveUpRight, Network, PencilLine, Search, Sparkles } from "lucide-react";
 import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale, type Locale } from "@/i18n/locale-provider";
+import { trackAtlasLogoActivation } from "@/lib/pelican-mode";
 
 const journeys = [
   { number: "01", tone: "mint", en: { eyebrow: "SYSTEMS & SOCIETY", title: "Why do economies grow?", copy: "Trace the causal chain between productivity, institutions, and innovation to see how prosperity compounds across generations.", nodes: ["Productivity", "Institutions", "Innovation"] }, zh: { eyebrow: "系统与社会", title: "经济为何增长？", copy: "沿着生产力、制度与创新之间的因果链，观察繁荣如何跨越代际积累。", nodes: ["生产力", "制度", "创新"] } },
@@ -45,7 +46,7 @@ export function GuidePage() {
   return (
     <main className="guide-page">
       <header className="guide-nav">
-        <Link aria-label="Atlas Research home" className="guide-brand" href="/"><AtlasMark /><span><strong>Atlas Research</strong><small>{c.brandSubtitle}</small></span></Link>
+        <Link aria-label="Atlas Research home" className="guide-brand" href="/" onClick={trackAtlasLogoActivation}><AtlasMark /><span><strong>Atlas Research</strong><small>{c.brandSubtitle}</small></span></Link>
         <nav aria-label={locale === "zh" ? "导览页导航" : "Guide navigation"} className="guide-nav__links"><a href="#idea">{c.nav[0]}</a><a href="#journeys">{c.nav[1]}</a><a href="#capabilities">{c.nav[2]}</a><a href="#method">{c.nav[3]}</a></nav>
         <div className="guide-nav__actions"><LanguageSwitch variant="light" /><Link className="guide-nav__cta" href="/atlas">{c.open} <ArrowRight size={15} /></Link></div>
       </header>

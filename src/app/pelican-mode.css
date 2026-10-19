@@ -1,0 +1,95 @@
+.pelican-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(5, 15, 27, .68);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  animation: pelican-backdrop-in 220ms ease both;
+}
+
+.pelican-modal {
+  position: relative;
+  width: min(100%, 620px);
+  overflow: hidden;
+  border: 1px solid rgba(190, 225, 233, .34);
+  border-radius: 30px;
+  padding: clamp(30px, 6vw, 54px);
+  background: linear-gradient(145deg, rgba(23, 48, 63, .97), rgba(15, 34, 53, .97) 58%, rgba(31, 35, 59, .97));
+  box-shadow: 0 32px 100px rgba(2, 10, 23, .46), inset 0 1px 0 rgba(255, 255, 255, .18);
+  color: #f5f9fa;
+  text-align: center;
+  animation: pelican-modal-in 360ms cubic-bezier(.18,.78,.2,1) both;
+}
+
+.pelican-modal::before {
+  position: absolute;
+  top: -45%;
+  left: 12%;
+  width: 76%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(96, 173, 183, .26), rgba(114, 112, 175, .14) 46%, transparent 72%);
+  content: "";
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.pelican-modal > * { position: relative; }
+.pelican-close { position: absolute !important; z-index: 2; top: 17px; right: 17px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(221, 244, 247, .22); border-radius: 50%; background: rgba(255, 255, 255, .12); color: #e6f2f5; transition: background 180ms ease, transform 180ms ease; }
+.pelican-close:hover { transform: rotate(5deg); background: rgba(255, 255, 255, .2); }
+.pelican-close:focus-visible { outline: 3px solid rgba(75, 152, 140, .65); outline-offset: 3px; }
+.pelican-modal__eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a9cbc9; font-size: 10px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+.pelican-modal__eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #9dbf9c; box-shadow: 0 0 0 4px rgba(157, 191, 156, .18); }
+.pelican-modal h2 { margin: 20px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 6vw, 44px); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+.pelican-modal__subtitle { margin: 11px 0 0; color: #b5c9d1; font-size: 12px; letter-spacing: .07em; }
+.pelican-scene { display: grid; min-height: 250px; place-items: center; margin: 14px -20px 0; overflow: hidden; border: 1px solid rgba(171, 214, 218, .1); border-radius: 22px; background: radial-gradient(ellipse at 50% 70%, rgba(91, 153, 165, .3), rgba(33, 74, 91, .18) 49%, rgba(11, 34, 50, .38) 84%); }
+.pelican-art { display: block; width: min(100%, 500px); height: auto; overflow: visible; }
+.pelican-scenery { fill: #a6c3c4; stroke: rgba(181, 216, 215, .26); stroke-width: 1; }
+.pelican-scenery circle { animation: pelican-scenery-drift 4s ease-in-out infinite alternate; }
+.pelican-scenery circle:nth-child(2) { animation-delay: -1.7s; }
+.pelican-scenery circle:nth-child(3) { animation-delay: -2.3s; }
+.pelican-scenery path { fill: none; stroke: rgba(181, 216, 215, .22); stroke-dasharray: 3 8; }
+.pelican-wheel { transform-box: fill-box; transform-origin: center; animation: pelican-wheel-spin 1.5s linear infinite; }
+.pelican-rider { transform-box: fill-box; transform-origin: center; animation: pelican-body-bob 1.5s ease-in-out infinite; }
+.pelican-leg { fill: none; stroke: #d69148; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+.pelican-leg--far { stroke: #b77d49; stroke-width: 5; }
+.pelican-knee { fill: #e4ad63; stroke: #fff7e9; stroke-width: 2; }
+.pelican-knee--far { fill: #c9945c; }
+.pelican-foot { fill: #d69148; stroke: #fff7e9; stroke-width: 1.5; }
+.pelican-foot--far { fill: #bd8653; }
+.pelican-neck,.pelican-torso,.pelican-head { fill: url(#pelican-feathers); stroke: #aebfc5; stroke-width: 1.4; }
+.pelican-wing { fill: #c5d9de; stroke: #aebfc5; stroke-width: 1.2; transform-origin: 219px 117px; animation: pelican-wing-flutter 3.6s ease-in-out infinite; }
+.pelican-tail { fill: #c5d9de; stroke: #aebfc5; stroke-width: 1.2; }
+.pelican-beak { fill: url(#pelican-beak); stroke: #c78334; stroke-width: 1.1; }
+.pelican-beak-line { fill: none; stroke: #ba762e; stroke-width: 1.2; }
+.pelican-pouch { fill: #e5a149; stroke: #c78334; stroke-width: 1.2; }
+.pelican-eye { fill: #253e4a; }
+.pelican-cheek { fill: none; stroke: #d3a17a; stroke-linecap: round; stroke-width: 2; }
+.pelican-modal__caption { margin: 10px 0 0; color: #d2e2e5; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-style: italic; }
+.pelican-modal__signature { margin-top: 24px; color: #9ebbc3; font-size: 8px; font-weight: 650; letter-spacing: .2em; }
+
+@keyframes pelican-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pelican-modal-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pelican-wheel-spin { to { transform: rotate(360deg); } }
+@keyframes pelican-body-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pelican-wing-flutter { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2deg); } }
+@keyframes pelican-scenery-drift { to { transform: translateY(-4px); opacity: .55; } }
+
+@media (max-width: 520px) {
+  .pelican-modal-backdrop { padding: 14px; }
+  .pelican-modal { border-radius: 24px; padding: 35px 22px 30px; }
+  .pelican-modal h2 { max-width: 300px; margin-inline: auto; }
+  .pelican-modal__subtitle { max-width: 280px; margin-inline: auto; line-height: 1.6; }
+  .pelican-scene { min-height: 205px; margin-inline: -12px; }
+  .pelican-modal__caption { font-size: 14px; line-height: 1.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelican-modal-backdrop,.pelican-modal,.pelican-scenery circle,.pelican-wheel,.pelican-rider,.pelican-wing { animation: none !important; }
+  .pelican-close { transition: none; }
+}

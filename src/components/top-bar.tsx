@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { ArrowUpRight, LoaderCircle, RotateCcw, Search } from "lucide-react";
+import { ArrowUpRight, LoaderCircle, MessageSquareText, RotateCcw, Search } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { LanguageSwitch } from "@/components/language-switch";
 import { useLocale } from "@/i18n/locale-provider";
+import { trackAtlasLogoActivation } from "@/lib/pelican-mode";
 
 type TopBarProps = {
   question: string;
@@ -12,15 +13,16 @@ type TopBarProps = {
   onQuestionChange: (question: string) => void;
   onSubmit: () => void;
   onReturnToTopics: () => void;
+  onFeedback: () => void;
 };
 
-export function TopBar({ question, isLoading, isResearchActive, onQuestionChange, onSubmit, onReturnToTopics }: TopBarProps) {
+export function TopBar({ question, isLoading, isResearchActive, onQuestionChange, onSubmit, onReturnToTopics, onFeedback }: TopBarProps) {
   const isComposing = useRef(false);
   const { locale, t } = useLocale();
 
   return (
     <header className="atlas-topbar flex min-h-16 flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-6">
-      <Link aria-label={t("backToGuide")} className="flex items-center gap-3" href="/">
+      <Link aria-label={t("backToGuide")} className="flex items-center gap-3" href="/" onClick={trackAtlasLogoActivation}>
         <div className="atlas-logo grid size-9 place-items-center rounded-xl text-[#d9f7ff]">
           <Image alt="" aria-hidden="true" height={36} priority src="/atlas-mark.png" width={36} />
         </div>
@@ -64,6 +66,10 @@ export function TopBar({ question, isLoading, isResearchActive, onQuestionChange
         </button>
       </form>
       <div className="ml-auto flex items-center gap-2">
+        <button aria-label={locale === "zh" ? "提交反馈" : "Share feedback"} className="atlas-feedback-trigger" onClick={onFeedback} type="button">
+          <MessageSquareText aria-hidden="true" size={14} />
+          <span className="hidden lg:inline">{locale === "zh" ? "反馈" : "Feedback"}</span>
+        </button>
         <LanguageSwitch />
         {isResearchActive && (
           <button aria-label={t("topics")} className="atlas-topic-return" onClick={onReturnToTopics} type="button">
