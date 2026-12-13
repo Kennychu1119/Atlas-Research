@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# OpenNext serves app pages through Next.js, where src/proxy.ts sets their CSP.
+# Netlify serves the static Forms blueprint directly.
+[[headers]]
+  for = "/__forms.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"

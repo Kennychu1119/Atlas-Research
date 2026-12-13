@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import "@xyflow/react/dist/style.css";
 import "./globals.css";
 import "./pelican-mode.css";
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
   description: "Turn open questions into source-aware, interactive knowledge maps.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Next.js needs a request to attach the current CSP nonce to its bootstrap scripts.
+  await connection();
+
   return (
     <html lang="en">
       <body><LocaleProvider>{children}<PelicanMode /></LocaleProvider></body>
